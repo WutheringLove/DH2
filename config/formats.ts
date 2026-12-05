@@ -149,6 +149,7 @@ import { Formats as FakemonKitchen              } from '../data/mods/kitchen/for
 //import { Formats as LegendsHoopa                } from '../data/mods/legendshoopa/formats';
 //import { Formats as LetsGo                      } from '../data/mods/letsgo/formats';
 import { Formats as LittleColosseum             } from '../data/mods/littlecolosseum/formats';
+import { Formats as LibraryofPokemon            } from '../data/mods/libraryofpokemon/formats';
 //import { Formats as Littleestcup                } from '../data/mods/littleestcup/formats';
 import { Formats as LittlestCup                 } from '../data/mods/littlestcup/formats';
 import { Formats as Lovelymod                   } from '../data/mods/lovelymod/formats';
@@ -297,6 +298,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	...SharedPowerIronFist,
 	...Ironmons,
 	...LittleColosseum,
+	...LibraryOfPokemon,
 	...Macrometa,
 	...Masquerade,
 	...MegaRevolution,
