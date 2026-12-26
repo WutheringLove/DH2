@@ -160,12 +160,30 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Ghost",
 		category: "Status",
 		basePower: 0,
-		accuracy: 95,
+		accuracy: 100,
 		pp: 8,
 		noPPBoosts: true,
 		shortDesc: "Upon use, if target is at 20% HP or lower instantly KO them. Fails otherwise. Does not bypass Protect. Cannot be used two turns in a row.",
 		priority: -7,
 		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Aerial Ace", target);
+		},
+
+		onTryHit(source, target, move) {
+        if (target.hp > target.maxhp * 0.75) {
+			this.add('-fail', source);
+			this.add('-message', `${target.name} jumped into the Bloodbath! They weren't strong enough...`)
+		}
+		},
+
+		onHit(target, source, move) {
+        if (target.hp <= target.maxhp * 0.75) {
+			target.faint();
+		} 
+	    },
+
 		secondary: null,
 		target: "normal",
 	},
